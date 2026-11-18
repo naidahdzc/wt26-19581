@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">   <link rel="stylesheet" href="zadatak4.css">
+    <title>Zadatak 4 - Stablo predmeta</title>
+</head>
+<body>
+    <h2>Stablo predmeta</h2>
+
+    <div>
+        <div class="godina" onclick="prikazi('prva', this)">+ Prva godina</div>
+        <div id="prva" class="predmeti">
+            <div class="predmet">- IM1</div>
+            <div class="predmet">- IM2</div>
+            <div class="predmet">- OE</div>
+            <div class="predmet">- EES</div>
+        </div>
+
+        <div class="godina" onclick="prikazi('druga', this)">+ Druga godina</div>
+        <div id="druga" class="predmeti">
+            <div class="predmet">- Web tehnologije</div>
+            <div class="predmet">- Objektno orijentisana analiza i dizajn</div>
+            <div class="predmet">- Baze podataka</div>
+            <div class="predmet">- Algoritmi i strukture podataka</div>
+        </div>
+    </div>
+
+    <script>
+        function prikazi(id, naslov) {
+            let dio = document.getElementById(id);
+
+            if (dio.style.display === "block") {
+                dio.style.display = "none";
+                naslov.innerHTML = naslov.innerHTML.replace("-", "+");
+            } else {
+                dio.style.display = "block";
+                naslov.innerHTML = naslov.innerHTML.replace("+", "-");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">    <link rel="stylesheet" href="zadatak1.css">
+    <title>Zadatak 1 - Kontrolna lista</title>
+</head>
+<body>
+    <h2>Kontrolna lista za izlet</h2>
+    <p id="broj">Završeno: 0 / 5</p>
+
+    <ul id="lista">
+        <li>Pripremiti ruksak <button onclick="promijeni(this)">Označi</button></li>
+        <li>Ponijeti vodu <button onclick="promijeni(this)">Označi</button></li>
+        <li>Pripremiti hranu <button onclick="promijeni(this)">Označi</button></li>
+        <li>Provjeriti vremensku prognozu <button onclick="promijeni(this)">Označi</button></li>
+        <li>Napraviti plan puta <button onclick="promijeni(this)">Označi</button></li>
+    </ul>
+
+    <button onclick="resetuj()">Vrati na početno stanje</button>
+
+    <script>
+        function promijeni(dugme) {
+            let stavka = dugme.parentElement;
+            stavka.classList.toggle("zavrseno");
+
+            if (stavka.classList.contains("zavrseno")) {
+                dugme.innerHTML = "Poništi";
+            } else {
+                dugme.innerHTML = "Označi";
+            }
+            prikaziBroj();
+        }
+
+        function prikaziBroj() {
+            let ukupno = document.getElementById("lista").children.length;
+            let zavrseno = document.querySelectorAll("#lista .zavrseno").length;
+            document.getElementById("broj").innerHTML =
+                "Završeno: " + zavrseno + " / " + ukupno;
+        }
+
+        function resetuj() {
+            let stavke = document.getElementById("lista").children;
+            for (let i = 0; i < stavke.length; i++) {
+                stavke[i].classList.remove("zavrseno");
+                stavke[i].getElementsByTagName("button")[0].innerHTML = "Označi";
+            }
+            prikaziBroj();
+        }
+    </script>
+</body>
+</html>

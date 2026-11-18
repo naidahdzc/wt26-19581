@@ -1,0 +1,18 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+.godina {
+    cursor: pointer;
+    margin: 10px 0;
+}
+
+.predmeti {
+    display: none;
+    margin-left: 30px;
+}
+
+.predmet {
+    margin: 7px 0;
+}

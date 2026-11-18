@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">   <link rel="stylesheet" href="zadatak3.css">
+    <title>Zadatak 3 - Evidencija troškova</title>
+</head>
+<body>
+    <h2>Evidencija troškova</h2>
+
+    <label>Naziv:</label>
+    <input type="text" id="naziv">
+    <label>Iznos:</label>
+    <input type="number" id="iznos" step="0.01">
+    <button onclick="dodaj()">Dodaj</button>
+    <p id="greska" style="color:red"></p>
+
+    <table id="tabela">
+        <tr><th>Naziv</th><th>Iznos (KM)</th></tr>
+        <tr><td>Hrana</td><td class="iznos">20</td></tr>
+        <tr><td>Prevoz</td><td class="iznos">10</td></tr>
+        <tr><td>Piće</td><td class="iznos">5</td></tr>
+        <tr id="zbir"><th>Ukupno (3 stavke)</th><th id="ukupno">35 KM</th></tr>
+    </table>
+
+    <script>
+        function dodaj() {
+            let naziv = document.getElementById("naziv").value.trim();
+            let iznos = document.getElementById("iznos").value;
+
+            if (naziv === "" || iznos === "" || isNaN(iznos) || Number(iznos) < 0) {
+                document.getElementById("greska").innerHTML =
+                    "Unesite ispravan naziv i nenegativan broj.";
+                return;
+            }
+
+            let tabela = document.getElementById("tabela");
+            let red = tabela.insertRow(tabela.rows.length - 1);
+            let celija1 = red.insertCell(0);
+            let celija2 = red.insertCell(1);
+
+            celija1.textContent = naziv;
+            celija2.textContent = Number(iznos).toFixed(2);
+            celija2.className = "iznos";
+
+            azurirajZbir();
+            document.getElementById("naziv").value = "";
+            document.getElementById("iznos").value = "";
+            document.getElementById("greska").innerHTML = "";
+        }
+
+        function azurirajZbir() {
+            let iznosi = document.getElementsByClassName("iznos");
+            let suma = 0;
+
+            for (let i = 0; i < iznosi.length; i++) {
+                suma = suma + Number(iznosi[i].textContent);
+            }
+
+            document.getElementById("ukupno").textContent = suma.toFixed(2) + " KM";
+            document.getElementById("zbir").cells[0].textContent =
+                "Ukupno (" + iznosi.length + " stavki)";
+        }
+    </script>
+</body>
+</html>

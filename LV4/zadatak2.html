@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">    <link rel="stylesheet" href="zadatak2.css">
+    <title>Zadatak 2 - Obavijest</title>
+</head>
+<body>
+    <h2>Forma za obavijest</h2>
+
+    <label>Naslov:</label>
+    <input type="text" id="naslov">
+
+    <label>Tekst obavijesti:</label>
+    <textarea id="tekst"></textarea>
+
+    <label>Kategorija:</label>
+    <select id="kategorija">
+        <option value="opste">Opšta obavijest</option>
+        <option value="vazno">Važna obavijest</option>
+    </select>
+
+    <button onclick="pregledaj()">Prikaži pregled</button>
+    <button onclick="resetuj()">Poništi</button>
+
+    <p id="greska"></p>
+
+    <div id="pregled" class="opste">
+        <h3 id="prikazNaslova">Naslov obavijesti</h3>
+        <p id="prikazTeksta">Tekst obavijesti</p>
+        <strong id="prikazKategorije">Opšta obavijest</strong>
+    </div>
+
+    <script>
+        function pregledaj() {
+            let naslov = document.getElementById("naslov").value.trim();
+            let tekst = document.getElementById("tekst").value.trim();
+
+            if (naslov === "" || tekst === "") {
+                document.getElementById("greska").innerHTML =
+                    "Greška: unesite naslov i tekst obavijesti.";
+                return;
+            }
+
+            let kategorija = document.getElementById("kategorija").value;
+
+            document.getElementById("prikazNaslova").textContent = naslov;
+            document.getElementById("prikazTeksta").textContent = tekst;
+
+            if (kategorija === "vazno") {
+                document.getElementById("prikazKategorije").textContent = "Važna obavijest";
+                document.getElementById("pregled").className = "vazno";
+            } else {
+                document.getElementById("prikazKategorije").textContent = "Opšta obavijest";
+                document.getElementById("pregled").className = "opste";
+            }
+
+            document.getElementById("greska").innerHTML = "";
+        }
+
+        function resetuj() {
+            document.getElementById("naslov").value = "";
+            document.getElementById("tekst").value = "";
+            document.getElementById("kategorija").value = "opste";
+            document.getElementById("greska").innerHTML = "";
+
+            document.getElementById("prikazNaslova").textContent = "Naslov obavijesti";
+            document.getElementById("prikazTeksta").textContent = "Tekst obavijesti";
+            document.getElementById("prikazKategorije").textContent = "Opšta obavijest";
+            document.getElementById("pregled").className = "opste";
+        }
+    </script>
+</body>
+</html>

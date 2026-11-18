@@ -1,0 +1,18 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+li {
+    margin: 10px 0;
+}
+
+.zavrseno {
+    color: green;
+    text-decoration: line-through;
+}
+
+button {
+    margin-left: 10px;
+    cursor: pointer;
+}
