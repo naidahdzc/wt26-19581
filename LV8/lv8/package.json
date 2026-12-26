@@ -1,0 +1,16 @@
+{
+  "name": "wt-lv8",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "primjer1": "node primjer1.js",
+    "primjer2": "node primjer2.js",
+    "zadatak3": "node zadatak3.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.4.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pug": "^3.0.4"
+  }
+}

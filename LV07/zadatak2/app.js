@@ -29,7 +29,7 @@ app.get('/ponude/izvjestaj', function (req, res) {
 });
 
 app.get('/ponude/:id', function (req, res) {
-    const id = Number(req.params.id);
+    const id = Number(req.params.id); //pretvaranje teksta u broj
     const ponuda = ponude.find(function (p) { return p.id === id; });
 
     if (!ponuda) {

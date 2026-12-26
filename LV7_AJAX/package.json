@@ -1,0 +1,14 @@
+{
+  "name": "wt-lv7-ajax",
+  "version": "1.0.0",
+  "description": "Web tehnologije - LV7 (2. dio) - AJAX",
+  "private": true,
+  "scripts": {
+    "zadatak1": "node zadatak1/index.js",
+    "zadatak2": "node zadatak2/index.js",
+    "zadatak3": "node zadatak3/index.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

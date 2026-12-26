@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zadatak 3 - Pretraga kataloga</title>
+    <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+    <h1>Pretraga kataloga</h1>
+    <div id="kriteriji">
+        <label for="naziv">Naziv:</label>
+        <input type="text" id="naziv">
+
+        <label for="kategorija">Kategorija:</label>
+        <select id="kategorija">
+            <option value="Sve">Sve</option>
+            <option value="Elektronika">Elektronika</option>
+            <option value="Knjige">Knjige</option>
+            <option value="Namještaj">Namještaj</option>
+            <option value="Sport">Sport</option>
+        </select>
+
+        <button id="trazi" type="button">Pretraži</button>
+    </div>
+
+    <p id="poruka"></p>
+    <ul id="rezultati"></ul>
+    <script src="skripta.js"></script>
+</body>
+</html>

@@ -32,7 +32,7 @@ app.post('/procjena', function (req, res) {
     res.json({ naziv: naziv, oznaka: oznaka });
 });
 
-// Neispravan JSON -> 400 umjesto stack trace-a
+//obrada greske
 app.use(function (err, req, res, next) {
     if (err && err.type === 'entity.parse.failed') {
         return res.status(400).json({ greska: 'Neispravan JSON.' });

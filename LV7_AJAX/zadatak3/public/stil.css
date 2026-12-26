@@ -1,0 +1,19 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+#kriteriji {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#poruka.greska {
+    color: #b00020;
+}
+
+#rezultati li {
+    margin-bottom: 6px;
+}

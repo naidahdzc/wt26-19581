@@ -1,0 +1,6 @@
+body { font-family: sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+label { display: block; margin: 14px 0 4px; }
+input, textarea, select { width: 100%; padding: 8px; box-sizing: border-box; font: inherit; }
+button { margin: 16px 8px 0 0; padding: 8px 16px; font: inherit; }
+.uspjeh { color: #176b2c; }
+.greska { color: #b00020; }

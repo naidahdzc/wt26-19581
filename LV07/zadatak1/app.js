@@ -1,3 +1,5 @@
+//ucitavanje modula
+
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -5,7 +7,8 @@ const path = require('path');
 const app = express();
 const IMENIK = path.join(__dirname, 'imenik.txt');
 
-// Omogucava citanje podataka poslanih iz HTML forme i JSON podataka
+
+//uradi na svaki zahtjev prije ruta
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
