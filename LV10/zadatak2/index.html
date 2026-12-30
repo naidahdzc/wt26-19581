@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadatak 2 - Prijave</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h2>Prijave</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Naziv</th>
+            </tr>
+        </thead>
+        <tbody id="tabela"></tbody>
+    </table>
+    <p id="greska"></p>
+
+    <h2>Pronađi prijavu</h2>
+    <input type="number" id="id" placeholder="Id prijave">
+    <button id="trazi">Traži</button>
+    <p id="rezultat"></p>
+
+    <script>
+        async function ucitaj() {
+            const odgovor = await fetch('/prijave');
+            const prijave = await odgovor.json();
+
+            if (!odgovor.ok) {
+                document.getElementById('greska').textContent = prijave.poruka;
+                return;
+            }
+
+            const tabela = document.getElementById('tabela');
+            prijave.forEach((p) => {
+                const red = tabela.insertRow();
+                red.insertCell().textContent = p.id;
+                red.insertCell().textContent = p.naziv;
+            });
+        }
+
+        document.getElementById('trazi').addEventListener('click', async () => {
+            const id = document.getElementById('id').value;
+            const rezultat = document.getElementById('rezultat');
+            if (id === '') {
+                rezultat.textContent = 'Unesite id.';
+                return;
+            }
+
+            const odgovor = await fetch('/prijave/' + id);
+            const podaci = await odgovor.json();
+            rezultat.textContent = odgovor.ok ? `${podaci.id}. ${podaci.naziv}` : podaci.poruka;
+        });
+
+        ucitaj();
+    </script>
+</body>
+</html>

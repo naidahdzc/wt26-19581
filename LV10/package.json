@@ -1,0 +1,14 @@
+{
+  "name": "lv10-sequelize",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "zadatak1": "node zadatak1/index.js",
+    "zadatak2": "node zadatak2/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.0",
+    "sequelize": "^6.37.5"
+  }
+}
