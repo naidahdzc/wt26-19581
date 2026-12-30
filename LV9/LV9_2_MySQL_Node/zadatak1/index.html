@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadatak 1 - Zalihe</title>
+</head>
+<body>
+    <h2>Artikli na zalihama</h2>
+    <ul id="lista"></ul>
+
+    <h2>Izdaj artikal</h2>
+    <label>Id: <input type="number" id="id"></label>
+    <label>Količina: <input type="number" id="kolicina"></label>
+    <button id="izdaj">Izdaj</button>
+    <p id="poruka"></p>
+
+    <script>
+        async function ucitaj() {
+            const odgovor = await fetch('/artikli');
+            const artikli = await odgovor.json();
+            const lista = document.getElementById('lista');
+            lista.innerHTML = '';
+
+            if (!odgovor.ok) {
+                document.getElementById('poruka').textContent = artikli.poruka;
+                return;
+            }
+
+            artikli.forEach((a) => {
+                const li = document.createElement('li');
+                li.textContent = `${a.id}. ${a.naziv} - količina: ${a.kolicina}`;
+                lista.appendChild(li);
+            });
+        }
+
+        document.getElementById('izdaj').addEventListener('click', async () => {
+            const odgovor = await fetch('/izdaj', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    id: Number(document.getElementById('id').value),
+                    kolicina: Number(document.getElementById('kolicina').value)
+                })
+            });
+            const podaci = await odgovor.json();
+            document.getElementById('poruka').textContent = podaci.poruka;
+            ucitaj();
+        });
+
+        ucitaj();
+    </script>
+</body>
+</html>

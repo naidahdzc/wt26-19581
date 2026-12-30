@@ -1,0 +1,14 @@
+{
+  "name": "lv9-mysql-node",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "zadatak1": "node zadatak1/index.js",
+    "zadatak2": "node zadatak2/index.js",
+    "zadatak3": "node zadatak3/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql": "^2.18.1"
+  }
+}

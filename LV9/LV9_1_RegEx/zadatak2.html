@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadatak 2</title>
+</head>
+<body>
+    <h2>Maskiranje oznaka</h2>
+
+    <textarea id="biljeska" rows="6" cols="60">Paket [ABC-1234] je stigao, a [XYZ-9876] kasni. Oznake [ab-12] i [ABCD-1234] nisu ispravne.</textarea>
+    <br>
+
+    <label><input type="radio" name="nacin" value="sve" checked> Maskiraj sve cifre</label>
+    <label><input type="radio" name="nacin" value="prveDvije"> Maskiraj samo prve dvije</label>
+    <br><br>
+
+    <button id="dugme">Maskiraj</button>
+
+    <p>Pronađene oznake: <span id="oznake"></span></p>
+    <p>Rezultat:</p>
+    <pre id="rezultat"></pre>
+
+    <script src="zadatak2.js"></script>
+</body>
+</html>
